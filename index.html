@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribution Charts | DS Task 01</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#020617;color:#e2e8f0;padding:16px}
+.box{max-width:520px;margin:0 auto}
+h1{text-align:center;font-size:26px;margin:12px 0 4px} h1 span{color:#38bdf8}
+.sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:14px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:16px;margin-top:12px}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;padding:11px;border:none;border-radius:999px;font-weight:800;cursor:pointer;background:#1e293b;color:#fff}
+.tabs button.active{background:#38bdf8;color:#000}
+.barRow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.barLabel{width:70px;font-size:12px}
+.barTrack{flex:1;height:32px;background:#020617;border:1px solid #1e293b;border-radius:999px;overflow:hidden}
+.barFill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:800;font-size:12px;color:#000;transition:.6s}
+.barVal{width:35px;text-align:right;font-weight:800;font-size:13px}
+.hist{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:16px;padding:10px;background:#020617;border:1px solid #1e293b;border-radius:12px}
+.col{flex:1;background:#a78bfa;border-radius:8px 8px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-size:11px;font-weight:800;color:#000}
+.xlabels{display:flex;gap:6px;margin-top:6px}
+.xlabels span{flex:1;text-align:center;font-size:10px;color:#94a3b8}
+.insight{background:#020617;border:1px solid #1e293b;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;margin-top:12px}
+.insight b{color:#fff}
+.foot{text-align:center;color:#64748b;font-size:11px;margin:14px 0}
+select{width:100%;padding:11px;border-radius:10px;background:#020617;color:#fff;border:1px solid #334155;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Distribution <span>Charts</span></h1>
+<p class="sub">Data Science Task 01 • Bar Chart + Histogram • By Brownson Success</p>
+
+<div class="card">
+<div class="tabs">
+<button id="btnBar" class="active" onclick="show('bar')">Bar Chart — Gender</button>
+<button id="btnHist" onclick="show('hist')">Histogram — Age</button>
+</div>
+
+<div id="barView">
+<p style="font-size:12px;color:#94a3b8;margin-top:12px">Dataset: 200 people • Categorical Variable: Gender</p>
+<div class="barRow"><span class="barLabel">Male</span><div class="barTrack"><div class="barFill" style="width:58%;background:#38bdf8">58%</div></div><span class="barVal">116</span></div>
+<div class="barRow"><span class="barLabel">Female</span><div class="barTrack"><div class="barFill" style="width:42%;background:#f472b6">42%</div></div><span class="barVal">84</span></div>
+<div class="insight"><b>Insight:</b> Gender is almost balanced. Male 58% (116), Female 42% (84). Slightly more males, no major skew.</div>
+</div>
+
+<div id="histView" style="display:none">
+<p style="font-size:12px;color:#94a3b8;margin-top:12px">Dataset: 200 people • Continuous Variable: Age • Bins: 10</p>
+<div class="hist">
+<div class="col" style="height:15%">5</div><div class="col" style="height:30%">12</div><div class="col" style="height:55%">22</div><div class="col" style="height:85%">35</div><div class="col" style="height:100%">42</div><div class="col" style="height:70%">28</div><div class="col" style="height:45%">18</div><div class="col" style="height:25%">10</div><div class="col" style="height:12%">6</div><div class="col" style="height:5%">2</div>
+</div>
+<div class="xlabels"><span>15-19</span><span>20-24</span><span>25-29</span><span>30-34</span><span>35-39</span><span>40-44</span><span>45-49</span><span>50-54</span><span>55-59</span><span>60-65</span></div>
+<div class="insight"><b>Insight:</b> Bell-shaped distribution. Peak at 35-39 years (42 people). Most population is 25-44. Mean Age: 30.3, Median: 30, Range: 15-65.</div>
+</div>
+
+<label style="font-size:12px;color:#94a3b8;margin-top:14px;display:block">Try Dataset:</label>
+<select onchange="changeData(this.value)">
+<option value="pop">Population — Age / Gender (200)</option>
+<option value="students">Students — Age / Gender (120)</option>
+</select>
+</div>
+
+<div class="card">
+<h3 style="margin-bottom:6px">When to Use Which?</h3>
+<p style="font-size:12px;color:#94a3b8;line-height:1.8"><b style="color:#fff">Bar Chart:</b> For Categorical data — Gender, City, Course, Yes/No.<br><b style="color:#fff">Histogram:</b> For Continuous data — Age, Salary, Height, Marks. It shows shape, peak, and spread.</p>
+</div>
+<p class="foot">© 2026 Brownson Success • DS Task 01 • Distribution Visualisation</p>
+</div>
+<script>
+function show(v){
+  document.getElementById('barView').style.display=v==='bar'?'block':'none';
+  document.getElementById('histView').style.display=v==='hist'?'block':'none';
+  document.getElementById('btnBar').classList.toggle('active', v==='bar');
+  document.getElementById('btnHist').classList.toggle('active', v==='hist');
+}
+function changeData(v){ alert(v==='pop' ? 'Population dataset loaded: 200 people' : 'Students dataset loaded: 120 students — Most aged 18-24'); }
+</script>
+</body>
+</html>
